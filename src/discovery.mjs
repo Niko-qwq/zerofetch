@@ -212,7 +212,9 @@ export function discovery(path, base, pay) {
       return [
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' +
           base +
-          "/</loc></url></urlset>",
+          "/</loc></url><url><loc>" +
+          base +
+          "/calmdesk/</loc></url></urlset>",
         "application/xml",
       ];
   }

@@ -471,7 +471,9 @@ test("discovery, health, SEO and static files", async (t) => {
   assert.ok(
     (await (await get("/robots.txt")).text()).includes(base + "/sitemap.xml"),
   );
-  assert.ok((await (await get("/sitemap.xml")).text()).includes(base + "/"));
+  const sitemap = await (await get("/sitemap.xml")).text();
+  for (const path of ["/", "/calmdesk/"])
+    assert.ok(sitemap.includes(`<url><loc>${base}${path}</loc></url>`));
   assert.equal((await get("/")).status, 200);
   assert.equal((await get("/..%2fsrc/server.mjs")).status, 404);
 });
