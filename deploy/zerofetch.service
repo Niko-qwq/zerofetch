@@ -1,0 +1,25 @@
+[Unit]
+Description=ZeroFetch
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=zerofetch
+Group=zerofetch
+WorkingDirectory=/opt/zerofetch
+StateDirectory=zerofetch
+Environment=NODE_ENV=production ZEROFETCH_DB=/var/lib/zerofetch/payments.sqlite ZEROFETCH_TRUST_PROXY=1
+EnvironmentFile=-/etc/zerofetch.env
+ExecStart=/usr/bin/node src/server.mjs
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=90
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

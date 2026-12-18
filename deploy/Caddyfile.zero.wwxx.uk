@@ -1,0 +1,13 @@
+zero.wwxx.uk {
+    tls {
+        issuer acme {
+            dir https://acme.zerossl.com/v2/DV90
+            email {$ZEROSSL_EMAIL}
+            eab {$ZEROSSL_EAB_KID} {$ZEROSSL_EAB_HMAC}
+        }
+    }
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:18110 {
+        header_up X-Forwarded-For {remote_host}
+    }
+}
