@@ -1,1 +1,295 @@
-<!doctype html><title>ZeroFetch</title><p>Waiting for Neon frontend.</p>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ZeroFetch — Clean Web-to-Markdown for LLMs &amp; x402 Agents</title>
+    <meta
+      name="description"
+      content="Convert any webpage into clean LLM-ready Markdown and structured JSON. Measure token savings free in your browser, or call the native x402 Solana USDC API from $0.002 per request."
+    />
+    <link rel="canonical" href="https://zero.wwxx.uk/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://zero.wwxx.uk/" />
+    <meta property="og:site_name" content="ZeroFetch" />
+    <meta property="og:title" content="ZeroFetch — Clean Web-to-Markdown for LLMs &amp; x402 Agents" />
+    <meta
+      property="og:description"
+      content="Strip HTML boilerplate into clean Markdown, measure exact LLM token savings, and pay per request over native x402 on Solana USDC with zero API keys."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="ZeroFetch — Web-to-Markdown + x402 Solana USDC API" />
+    <meta
+      name="twitter:description"
+      content="Free browser URL-to-Markdown converter with token-savings telemetry, plus a permissionless x402 API on Solana USDC starting at $0.002."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "ZeroFetch",
+        "url": "https://zero.wwxx.uk/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "description": "Web-to-clean-Markdown and structured extraction engine with native x402 Solana USDC micropayments.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0.002",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">ZF</span>
+          <span class="brand-name">ZeroFetch</span>
+          <span class="brand-tag">x402 · Solana USDC</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#converter">Converter</a>
+          <a href="#pricing">x402 Pricing</a>
+          <a href="#quickstart">Agent Quickstart</a>
+          <a href="/.well-known/x402.json">x402.json</a>
+          <a href="/openapi.json">OpenAPI</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero" id="converter">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="status-dot" id="health-dot" aria-hidden="true"></span>
+            <span id="health-label">Checking Solana x402 facilitator…</span>
+          </p>
+          <h1>Turn any webpage into clean LLM Markdown.</h1>
+          <p class="lead">
+            Strip scripts, nav bars, and layout clutter before your context window pays for it.
+            Test any public URL free below — or wire autonomous agents straight into our
+            <strong>no-signup x402 API</strong> from <strong>$0.002 USDC</strong> on Solana.
+          </p>
+        </div>
+
+        <form class="url-form" id="extract-form" novalidate>
+          <label class="sr-only" for="url-input">Webpage URL</label>
+          <div class="url-row">
+            <input
+              id="url-input"
+              name="url"
+              type="url"
+              inputmode="url"
+              autocomplete="url"
+              spellcheck="false"
+              placeholder="https://example.org/article"
+              required
+            />
+            <button type="submit" class="btn-primary" id="submit-btn">
+              Extract Markdown
+            </button>
+          </div>
+          <div class="form-meta">
+            <div class="samples" aria-label="Example URLs">
+              <span>Try:</span>
+              <button type="button" class="chip" data-sample="https://example.org/">example.org</button>
+              <button type="button" class="chip" data-sample="https://en.wikipedia.org/wiki/HTTP_402">HTTP 402 Wiki</button>
+              <button type="button" class="chip" data-sample="https://www.rfc-editor.org/rfc/rfc9110.html">RFC 9110</button>
+            </div>
+            <span class="quota-note">Free browser preview · 10 requests/hour · SSRF-hardened</span>
+          </div>
+        </form>
+
+        <div class="error-banner" id="error-banner" role="alert" hidden></div>
+
+        <section class="metrics-strip" id="metrics-strip" aria-label="Token savings telemetry">
+          <article class="metric">
+            <span class="metric-label">Raw HTML</span>
+            <strong class="metric-value" id="metric-raw">—</strong>
+            <span class="metric-sub" id="metric-raw-sub">bytes · est. tokens</span>
+          </article>
+          <article class="metric">
+            <span class="metric-label">Clean Markdown</span>
+            <strong class="metric-value" id="metric-md">—</strong>
+            <span class="metric-sub" id="metric-md-sub">bytes · est. tokens</span>
+          </article>
+          <article class="metric metric-highlight">
+            <span class="metric-label">Context Saved</span>
+            <strong class="metric-value" id="metric-saved">—</strong>
+            <span class="metric-sub" id="metric-saved-sub">tokens trimmed from prompt</span>
+          </article>
+          <article class="metric">
+            <span class="metric-label">Structure</span>
+            <strong class="metric-value" id="metric-struct">—</strong>
+            <span class="metric-sub" id="metric-struct-sub">words · headings · links</span>
+          </article>
+        </section>
+
+        <section class="workspace" id="workspace" aria-label="Extraction output">
+          <div class="workspace-head">
+            <div class="tabs" role="tablist" aria-label="Output views">
+              <button
+                type="button"
+                class="tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-tab="markdown"
+              >
+                Markdown
+              </button>
+              <button
+                type="button"
+                class="tab"
+                role="tab"
+                aria-selected="false"
+                data-tab="outline"
+              >
+                Outline &amp; Links
+              </button>
+              <button
+                type="button"
+                class="tab"
+                role="tab"
+                aria-selected="false"
+                data-tab="json"
+              >
+                Structured JSON
+              </button>
+            </div>
+            <div class="workspace-actions">
+              <button type="button" class="btn-ghost" id="copy-btn" disabled>Copy</button>
+              <button type="button" class="btn-ghost" id="download-btn" disabled>Download .md</button>
+            </div>
+          </div>
+
+          <div class="meta-bar" id="meta-bar" hidden>
+            <strong id="meta-title"></strong>
+            <span id="meta-details"></span>
+          </div>
+
+          <div class="panel" id="panel-markdown" role="tabpanel">
+            <pre class="code-out" id="output-markdown">Paste any public http(s) URL above and click Extract Markdown to see clean LLM-ready output and token compression metrics.</pre>
+          </div>
+
+          <div class="panel" id="panel-outline" role="tabpanel" hidden>
+            <div class="outline-grid">
+              <div>
+                <h3>Document Headings</h3>
+                <ul class="clean-list" id="output-headings"></ul>
+              </div>
+              <div>
+                <h3>Outbound Links (up to 50)</h3>
+                <ul class="clean-list" id="output-links"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" id="panel-json" role="tabpanel" hidden>
+            <pre class="code-out" id="output-json">{}</pre>
+          </div>
+        </section>
+      </section>
+
+      <section class="section" id="pricing">
+        <div class="section-head">
+          <p class="kicker">Permissionless Micropayments</p>
+          <h2>No accounts. No API keys. Just HTTP 402.</h2>
+          <p class="section-sub">
+            Every paid endpoint follows the open <strong>x402 v2 &amp; v1</strong> standard on
+            Solana Mainnet USDC via PayAI facilitator (gas sponsored — payers only need USDC).
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div class="price-top">
+              <span class="method">GET / POST</span>
+              <code>/v1/markdown</code>
+            </div>
+            <div class="price-amount">$0.002 <span>USDC / call</span></div>
+            <p>Fast clean Markdown output plus byte and token-savings telemetry for RAG pipelines.</p>
+            <span class="atomic">2,000 atomic units (USDC · 6 dec)</span>
+          </article>
+
+          <article class="price-card price-card-featured">
+            <div class="price-top">
+              <span class="method">POST</span>
+              <code>/v1/extract</code>
+            </div>
+            <div class="price-amount">$0.005 <span>USDC / call</span></div>
+            <p>Full Markdown, document metadata, heading hierarchy, extracted tables, and unique outbound links.</p>
+            <span class="atomic">5,000 atomic units (USDC · 6 dec)</span>
+          </article>
+
+          <article class="price-card">
+            <div class="price-top">
+              <span class="method">POST</span>
+              <code>/v1/batch</code>
+            </div>
+            <div class="price-amount">$0.015 <span>USDC / batch</span></div>
+            <p>Up to 10 URLs extracted concurrently with isolated per-page error handling and aggregate token stats.</p>
+            <span class="atomic">15,000 atomic units (USDC · 6 dec)</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="quickstart">
+        <div class="section-head">
+          <p class="kicker">Machine-Readable Discovery</p>
+          <h2>Wire an AI agent in two requests</h2>
+        </div>
+
+        <div class="code-grid">
+          <article class="snippet-card">
+            <div class="snippet-head">
+              <span>1. Probe payment requirements (HTTP 402)</span>
+              <button type="button" class="btn-mini" data-copy-target="cmd-probe">Copy</button>
+            </div>
+            <pre class="code-snippet" id="cmd-probe">curl -i -X POST https://zero.wwxx.uk/v1/markdown \
+  -H 'Content-Type: application/json' \
+  -d '{"url":"https://example.org/"}'</pre>
+          </article>
+
+          <article class="snippet-card">
+            <div class="snippet-head">
+              <span>2. Retry with signed x402 v2 header</span>
+              <button type="button" class="btn-mini" data-copy-target="cmd-paid">Copy</button>
+            </div>
+            <pre class="code-snippet" id="cmd-paid">curl -s -X POST https://zero.wwxx.uk/v1/extract \
+  -H 'Content-Type: application/json' \
+  -H 'PAYMENT-SIGNATURE: &lt;base64-x402-payload&gt;' \
+  -d '{"url":"https://example.org/"}'</pre>
+          </article>
+        </div>
+
+        <div class="spec-bar">
+          <div>
+            <strong>Solana CAIP-2 Network:</strong>
+            <code>solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp</code>
+          </div>
+          <div>
+            <strong>PayTo (USDC SPL):</strong>
+            <code id="spec-payto">ATpt1VMaMpDFintqbfXJRXkrNrq7aTGENe63rhtZhA93</code>
+          </div>
+          <div class="spec-links">
+            <a href="/.well-known/x402.json">/.well-known/x402.json</a>
+            <a href="/openapi.json">/openapi.json</a>
+            <a href="/api/health">/api/health</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <span>ZeroFetch · Static HTML extraction · No cookies, no trackers, strict SSRF isolation.</span>
+        <a href="mailto:niko9188888@gmail.com">niko9188888@gmail.com</a>
+      </div>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
