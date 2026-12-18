@@ -248,6 +248,7 @@ if (
     limit: Number(env.ZEROFETCH_TRY_LIMIT ?? 10),
     proxy: env.ZEROFETCH_TRUST_PROXY === "1",
     payTo: env.ZEROFETCH_PAY_TO,
+    basePayTo: env.ZEROFETCH_BASE_PAY_TO,
     facilitator: env.ZEROFETCH_FACILITATOR_URL,
     database: env.ZEROFETCH_DB || "zerofetch.sqlite",
   });

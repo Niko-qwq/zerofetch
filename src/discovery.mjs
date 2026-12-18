@@ -1,4 +1,4 @@
-import { asset, network } from "./x402.mjs";
+import { asset, baseAsset } from "./x402.mjs";
 import pkg from "../package.json" with { type: "json" };
 const string = { type: "string" },
   number = { type: "number" },
@@ -124,7 +124,11 @@ function openapi(base, pay) {
   for (const r of routes) {
     const op = {
       summary: r.description,
-      "x-payment": pay.requirements(r, 2, base + r.path),
+      "x-payment": {
+        networks: pay.networks(),
+        accepts: pay.accepts(r, 2, base + r.path),
+        legacyAccepts: pay.accepts(r, 1, base + r.path),
+      },
       security: [{ v2: [] }, { v1: [] }],
       responses: {
         200: {
@@ -154,6 +158,7 @@ function openapi(base, pay) {
   const key = (name) => ({ type: "apiKey", in: "header", name });
   return {
     openapi: "3.1.0",
+    "x-networks": pay.networks(),
     info: { title: "ZeroFetch", version: pkg.version },
     servers: [{ url: base }],
     paths,
@@ -180,15 +185,18 @@ export function discovery(path, base, pay) {
           versions: [1, 2],
           payTo: pay.payTo,
           asset,
+          basePayTo: pay.basePayTo,
+          baseAsset,
           decimals: 6,
-          networks: Object.values(network),
+          networks: pay.networks(),
           resources: routes.map(({ bazaar, ...r }) => ({
             ...r,
             x402Version: 2,
             resource: base + r.path,
             type: "http",
             priceUSD: Number(r.amount) / 1e6,
-            accepts: [pay.requirements(r, 2, base + r.path)],
+            accepts: pay.accepts(r, 2, base + r.path),
+            legacyAccepts: pay.accepts(r, 1, base + r.path),
             extensions: { bazaar },
           })),
         },
